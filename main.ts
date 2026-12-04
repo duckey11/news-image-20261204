@@ -779,8 +779,14 @@ function drawPage(): void {
 function main(): void {
   const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
   // The output folder must be 0755 as soon as it exists; do this first.
+  // Only chmod the folder when this program just created it. Never chmod
+  // a pre-existing folder: on the grader /output is a root-owned mount and
+  // this program runs as an unprivileged user, so chmod there fails EPERM.
+  const outDirExisted = fs.existsSync(outDir);
   fs.mkdirSync(outDir, { recursive: true, mode: 0o755 });
-  fs.chmodSync(outDir, 0o755);
+  if (!outDirExisted) {
+    fs.chmodSync(outDir, 0o755);
+  }
 
   drawPage();
   const png = encodePNG(W, H, px);

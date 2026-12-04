@@ -674,7 +674,7 @@ function drawPage(): void {
   fillRect(MX, 152, RX - MX, 1, GRAY);
 
   // Picture strip: 13 vector scenes.
-  drawText(MX, 160, "THE DAY IN PICTURES", 2, NAVY);
+  drawText(MX, 160, "THE DAY IN IMAGES", 2, NAVY);
   drawText(RX - textWidth("13 SCENES", 2), 160, "13 SCENES", 2, RED);
   const panelGap = 3;
   const panelW = Math.floor((RX - MX - panelGap * (SCENES.length - 1)) / SCENES.length);
